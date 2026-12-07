@@ -111,8 +111,10 @@ every region granted by every matching policy:
   [Masking across multiple policies](#masking-across-multiple-policies), and
   for measures,
   [Conditional masking on measures](#conditional-masking-on-measures).
-- **Access is denied** (an empty result) when a queried member is granted by
-  no matching policy. A query can also return no rows when its members' row
+- **Access is denied** (an empty result) when a queried member, or a member
+  referenced in a join condition (see
+  [Member-level access](#member-level-access)), is granted by no matching
+  policy. A query can also return no rows when its members' row
   filters don't overlap (see [Diagram and behavior](#diagram-and-behavior)).
 
 #### Diagram and behavior
@@ -205,9 +207,11 @@ and they follow their cube:
 - If the members of a cube are read only through views, its join keys need no
   grant in the cube. The same is true for a cube that a view only passes through
   on its `join_path` without including any of its members.
-- If any member of a cube is read directly, its join keys must be granted by the
-  member-level security rules of that cube. Otherwise, access is denied and the
-  query returns no rows.
+- Otherwise, its join keys must be granted by the member-level security rules
+  of that cube. This includes a cube with a member read directly and a cube
+  that only joins directly read cubes together, e.g., `customers` in a query of
+  `orders.number` and `regions.city`. If they are not granted, access is denied
+  and the query returns no rows.
 
 Join conditions that reference columns, e.g., `{customers}.id`, are not checked.
 
