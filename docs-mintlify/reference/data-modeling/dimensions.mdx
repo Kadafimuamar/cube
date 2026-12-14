@@ -1596,8 +1596,9 @@ reads the value as is for every query time zone. It groups by the stored value,
 and compares filter bounds such as `2025-01-02` with it directly instead of
 moving them to UTC.
 
-Use it for business dates stored as `DATE`, or for a local time that the
-dimension's `sql` already computes, for example from a per-row offset:
+Use it for business dates stored as `DATE` (cast to `TIMESTAMP`, as for any
+`time` dimension), or for a local time that the dimension's `sql` already
+computes, for example from a per-row offset:
 
 <CodeGroup>
 
@@ -1608,7 +1609,7 @@ cubes:
 
     dimensions:
       - name: business_date
-        sql: business_date
+        sql: "CAST({CUBE}.business_date AS TIMESTAMP)"
         type: time
         local_time: true
 
@@ -1624,7 +1625,7 @@ cube(`orders`, {
 
   dimensions: {
     business_date: {
-      sql: `business_date`,
+      sql: `CAST(${CUBE}.business_date AS TIMESTAMP)`,
       type: `time`,
       local_time: true
     },
