@@ -370,9 +370,11 @@ dashboard you can edit.
 
 You can set up the data model and the dashboard in either order. A link to a
 slug that no dashboard has yet opens a not-found page, until a dashboard in the
-deployment takes that slug. If you clear or change a slug that links or
-drill-throughs use, the dashboard's options warn you and list them. The slug
-doesn't change the dashboard's own link.
+deployment takes that slug. A Navigation item pointing at such a slug stays
+disabled and shows the slug instead of a title until then. If you clear or
+change a slug that links or drill-throughs use, the dashboard's options warn
+you and list them; Navigation items that use it aren't listed. The slug doesn't
+change the dashboard's own link.
 
 [ref-workbooks]: /docs/explore-analyze/workbooks
 [ref-widgets]: /docs/explore-analyze/dashboards/widgets
