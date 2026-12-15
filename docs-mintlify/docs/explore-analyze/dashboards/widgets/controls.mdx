@@ -161,6 +161,25 @@ Set the visibility from the **Visibility** dropdown when editing the control. **
 To keep a Hidden control's value out of a downloaded file, download the dashboard with the **Snapshot** layout, which captures only what the published dashboard shows. The [print version][ref-print-version] states every control holding a value in the summary line under the dashboard title, or under its tab's heading for a control placed in a tab, Hidden ones included, because those values still filter the printed data. A value a Hidden control takes from a [user attribute](/docs/explore-analyze/dashboards/widgets/filters#user-attribute-default), such as the viewer's region, therefore appears as text in the file.
 </Warning>
 
+## Controls while scrolling {#controls-while-scrolling}
+
+Controls stay within reach on a long dashboard. When a control scrolls past the top of the dashboard, it moves into a bar pinned across the top, the controls bar, together with any other control the controls bar would cover. Controls further down stay where they are until they reach it, and once you scroll back up until no control is past the top, the controls bar goes away. The controls bar lies over the top of the dashboard, so no widget moves when it appears or goes. There is nothing to set up: every control works this way, filters, time granularity switchers, field switchers, parent controls and the [Dynamic controls][ref-dynamic-controls] widget alike.
+
+A viewer's [own parent controls][ref-viewer-parent-controls-appear] move into the controls bar too. In a Dynamic controls widget they move in with the widget. On a dashboard without one, the strip that holds them at the very top of the dashboard is the first to scroll past the top, and it moves into the controls bar whole, as a Dynamic controls widget does. That strip keeps its place on the dashboard while it is in the controls bar.
+
+{/* TODO: screenshot — published dashboard scrolled down, with two filters in the controls bar pinned across the top */}
+
+A control in the controls bar is the same control as on the dashboard: a value picked in one shows in the other, and applies to the charts as it would from the dashboard. That includes a value the [dashboard agent][ref-dashboard-agent] applies.
+
+- **Full while they fit on one line.** The controls in the controls bar show in full, each at the width it has on the dashboard, in the order you read the dashboard: top to bottom, then left to right.
+- **A Filters button once they don't.** When the controls in the controls bar no longer fit on one line, or a Dynamic controls widget wraps onto a second line, the controls bar shows a single **Filters** button instead. It opens a popover headed **Filters** that lists the controls in the same order, each in full; on a narrow screen, such as a phone, they open in a tray at the bottom of the screen.
+  {/* TODO: screenshot — the controls bar's Filters button with its popover open, listing the controls in the controls bar */}
+- **Only controls the dashboard shows.** A **Hidden** control never moves into the controls bar on the published dashboard, and a **Disabled** one moves in disabled ([Visibility](#visibility)). A control in a tab joins only while its tab is the one showing, so switching tabs swaps which controls the controls bar can hold ([Controls in a tab][ref-controls-in-a-tab]).
+
+The controls bar shows on the published dashboard, on **Pause** in [presentation mode][ref-presentation], and in [embedded dashboards][ref-embedding], where it sits at the top of the embedded dashboard, inside its frame. It is never drawn in a PNG or PDF download, a scheduled delivery, the [print version][ref-print-version] or a presentation slide.
+
+In the dashboard builder, the canvas has the same controls bar. Since the builder shows **Hidden** controls, they move into the controls bar there too. A control in the builder's controls bar takes values but can't be edited: it has no gear menu and no delete button, and its icons open no editor. Edit the control on the canvas.
+
 ## Clearing and resetting
 
 Every control offers at most one of two actions in the control itself, beside its dropdown arrow:
@@ -267,3 +286,7 @@ names exactly one semantic view. See [Charts on advanced queries][ref-advanced-q
 [ref-controls-mapping]: /docs/explore-analyze/dashboards/widgets/controls-and-charts#controls-mapping
 [ref-parameter-filters]: /docs/explore-analyze/dashboards/widgets/controls-and-charts#parameter-filters
 [ref-advanced-queries-charts]: /docs/explore-analyze/dashboards/widgets/controls-and-charts#advanced-queries
+[ref-viewer-parent-controls-appear]: /docs/explore-analyze/dashboards/widgets/parent-controls#where-viewer-parent-controls-appear
+[ref-dashboard-agent]: /docs/explore-analyze/dashboards/dashboard-agent
+[ref-presentation]: /docs/explore-analyze/dashboards/presentation-mode#presentation
+[ref-embedding]: /embedding/iframe/dashboards
