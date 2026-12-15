@@ -99,7 +99,7 @@ A Navigation opens another dashboard by its slug, the way a [drill-through](/doc
 
 While the target's settings load, **Save** stays disabled. When they fail to load, press **Retry** under the item's custom values.
 
-**Forward current control values**, when on, passes along the values the viewer has picked in the controls they can see, under the tabs they have open, defaults included. When off, an item that opens another dashboard sends only its custom values, and a **This dashboard** item clears the viewer's other control values before applying its own ([What a press does](#what-a-press-does)).
+**Forward current control values** is off on a new item. When on, it passes along the values the viewer has picked in the controls they can see, under the tabs they have open, defaults included. When off, an item that opens another dashboard sends only its custom values, and a **This dashboard** item clears the viewer's other control values before applying its own ([What a press does](#what-a-press-does)).
 
 **Custom values** are values the item always sends. **Add value** opens a menu of **Filter**, **Time granularity** and **Field switcher**; each adds a row with a semantic view picker, a field picker and the editor that control type uses for its value. Pick the view first: the field picker stays disabled until you do, then lists only that view's fields of the row's type, and picking another view clears the field. The value stays disabled until you pick a field, and changing the field clears the value. **Save** stays disabled while a row lacks a field or a value. Each row has a **✕** that removes it.
 
@@ -116,7 +116,7 @@ Every item but a URL item has a **Label** and a **Label source**, **Bound** or *
 - **Bound** — the label is the target's title and follows it: a tab's title, or a dashboard's name. Typing in a bound label renames the target when you press **Save**: the tab, this dashboard, or another dashboard you can edit that doesn't require review. For another dashboard you can only view, or one that requires review, the label is read-only: only its owner can rename it.
 - **Static** — the label is the text you type, and stays as it is when the target is renamed.
 
-A Tab item starts bound. Switching a label to **Static** keeps its current text; switching it back to **Bound** shows the target's title again.
+Every item starts bound. Switching an item between Tab and Dashboard keeps its label source, and a static label left empty goes back to **Bound**. Switching a label to **Static** keeps its current text; switching it back to **Bound** shows the target's title again.
 
 A label bound to another dashboard is read when a viewer opens the published dashboard, with their own access. A viewer who can't open that dashboard sees its slug instead of its title, so a Navigation never shows them the name of a dashboard they can't see.
 

@@ -15,7 +15,7 @@ A parent control is a dropdown of presets you define. Picking one re-points a wh
   allowFullScreen
 />
 
-Unlike the other control types, a parent control targets no member and never touches a chart query directly. It applies values to the controls it *drives* — its **children** — and those children then apply themselves to charts exactly as if the viewer had operated each one. Filters, time granularity switchers and [field switchers](/docs/explore-analyze/dashboards/widgets/switchers#field-switcher) can all be children; a parent control cannot be a child of another parent control.
+Unlike filters, time granularity switchers and field switchers, a parent control targets no member and never touches a chart query directly. It applies values to the controls it *drives* — its **children** — and those children then apply themselves to charts exactly as if the viewer had operated each one. Filters, time granularity switchers and [field switchers](/docs/explore-analyze/dashboards/widgets/switchers#field-switcher) can all be children; a parent control cannot be a child of another parent control.
 
 For example, an **Analysis** parent with the presets `Retail`, `Wholesale` and `Promo` can set a **Channel** filter, a **Minimum order value** filter, and a **Date range** filter to a different combination for each preset. Viewers see one dropdown; you can [hide](/docs/explore-analyze/dashboards/widgets/controls#visibility) the children if the individual values aren't worth showing.
 

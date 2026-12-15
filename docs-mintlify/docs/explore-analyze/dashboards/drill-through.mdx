@@ -144,6 +144,8 @@ The dashboard builder warns you before you change or clear a slug that drill-thr
 
 The same dialog lists, on a line of its own, the dashboards whose [Navigation][ref-navigation] items open the slug: those items also open no dashboard after the change until someone edits them. When only Navigation items open the slug, the dialog is titled **Navigation items open this slug**.
 
+The dialog also names the dimensions whose `dashboard:` [links][ref-dimension-links] in the data model use the slug. For a new slug, **Change and update data model** saves it and rewrites those links to it; a cleared slug leaves them for you to remove or re-point in the data model.
+
 When you take over a slug another dashboard holds, the dialog says that the charts drilling through to that slug, and the Navigation items opening it, will then open your dashboard.
 
 [ref-dimension-links]: /docs/data-modeling/dimensions#links
