@@ -118,7 +118,7 @@ Every item but a URL item has a **Label** and a **Label source**, **Bound** or *
 - **Bound** — the label is the target's title and follows it: a tab's title, or a dashboard's name. Typing in a bound label renames the target when you press **Save**: the tab, this dashboard, or another dashboard you can edit that doesn't require review. For another dashboard you can only view, or one that requires review, the label is read-only: only its owner can rename it.
 - **Static** — the label is the text you type, and stays as it is when the target is renamed.
 
-Every item starts bound. Switching an item between Tab and Dashboard keeps its label source, and a static label left empty goes back to **Bound**. Switching a label to **Static** keeps its current text; switching it back to **Bound** shows the target's title again.
+A new Tab or Dashboard item starts bound. Switching an item between Tab and Dashboard keeps its label source, unless its static label is empty: then it goes back to **Bound**. Switching a label to **Static** keeps its current text; switching it back to **Bound** shows the target's title again.
 
 A label bound to another dashboard is read when a viewer opens the published dashboard, with their own access. A viewer who can't open that dashboard sees its slug instead of its title, so a Navigation never shows them the name of a dashboard they can't see.
 
