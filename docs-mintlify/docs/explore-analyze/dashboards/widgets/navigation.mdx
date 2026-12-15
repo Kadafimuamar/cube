@@ -25,7 +25,7 @@ A tabs container's gear menu starts with **Add custom navigation**. It adds a Na
 
 {/* TODO: screenshot — A tabs container's gear menu open, with Add custom navigation first, then Resize and Delete tabs */}
 
-A tabs container placed in a tab has no **Resize** or **Delete tabs**, so its gear menu holds only **Add custom navigation**, and **Hide own navigation** once a Navigation drives it.
+A tabs container placed in a tab has no **Resize** or **Delete tabs**, so its gear menu holds only **Add custom navigation**, and **Hide own navigation** (or **Show own navigation** while the strip is hidden) once a Navigation drives it.
 
 ## Styles
 
@@ -80,6 +80,8 @@ Choose **Edit control** in the Navigation's **⋯** menu to open its settings si
 
 Pick the tabs container in **Tabs widget**, which lists every tabs container on the dashboard by title, nested ones included, then the tab in **Tab**. Items may point at tabs of different containers, so one Navigation can drive two containers at once.
 
+{/* TODO: screenshot — an open Tab item with the Tabs widget list open on its containers and New Tabs widget */}
+
 The last option of **Tabs widget** is **New Tabs widget**. While it is picked, **Tab** gives way to the hint *Save adds one below this Navigation*. **Save** then adds a tabs container with a single tab, **Tab 1**, full width, right below the Navigation, points the item at that tab and hides the new container's own strip. **Cancel** adds nothing. On a dashboard with no tabs container, it is the only option.
 
 ### URL items
@@ -99,7 +101,7 @@ A Navigation opens another dashboard by its slug, the way a [drill-through](/doc
 
 While the target's settings load, **Save** stays disabled. When they fail to load, press **Retry** under the item's custom values.
 
-**Forward current control values** is off on a new item. When on, it passes along the values the viewer has picked in the controls they can see, under the tabs they have open, defaults included. When off, an item that opens another dashboard sends only its custom values, and a **This dashboard** item clears the viewer's other control values before applying its own ([What a press does](#what-a-press-does)).
+**Forward current control values** is off on a new item. When on, it passes along the current value of every control the viewer can see under the open tabs, whether they picked it or it is the control's default. When off, an item that opens another dashboard sends only its custom values, and a **This dashboard** item clears the viewer's other control values before applying its own ([What a press does](#what-a-press-does)).
 
 **Custom values** are values the item always sends. **Add value** opens a menu of **Filter**, **Time granularity** and **Field switcher**; each adds a row with a semantic view picker, a field picker and the editor that control type uses for its value. Pick the view first: the field picker stays disabled until you do, then lists only that view's fields of the row's type, and picking another view clears the field. The value stays disabled until you pick a field, and changing the field clears the value. **Save** stays disabled while a row lacks a field or a value. Each row has a **✕** that removes it.
 

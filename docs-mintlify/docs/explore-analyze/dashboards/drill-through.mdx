@@ -127,7 +127,7 @@ The same applies to every link that opens a published dashboard with filter para
 
 ## Changing the target's slug
 
-The dashboard builder warns you before you change or clear a slug that drill-throughs use. Changing it in the **Slug** field of the dashboard options opens a dialog listing the dashboards whose charts drill through to the slug, in their draft or published version. Dashboards you can't open are counted, not named. **Change anyway** saves the new slug: those drill-throughs then open no dashboard until someone edits them. **Keep current slug** leaves the slug as it is. A drill-through is never rewritten for you.
+The dashboard builder warns you before you change or clear a slug that drill-throughs, Navigation items or `dashboard:` links in the data model use. Changing or clearing it in the **Slug** field of the dashboard options opens a dialog that lists them: the dashboards whose charts drill through to the slug and those whose [Navigation][ref-navigation] items open it, in their draft or published version, and the dimensions whose `dashboard:` [links][ref-dimension-links] use it. Dashboards you can't open are counted, not named. **Keep current slug** leaves the slug as it is. **Change anyway** saves the new slug: those drill-throughs and Navigation items then open no dashboard until someone edits them, and the `dashboard:` links keep the old slug. A drill-through or a Navigation item is never rewritten for you.
 
 <Frame>
   <img
@@ -142,16 +142,15 @@ The dashboard builder warns you before you change or clear a slug that drill-thr
   />
 </Frame>
 
-The same dialog lists, on a line of its own, the dashboards whose [Navigation][ref-navigation] items open the slug: those items also open no dashboard after the change until someone edits them. When only Navigation items open the slug, the dialog is titled **Navigation items open this slug**.
+For a new slug, the dialog also offers **Change and update data model**, which saves the slug and rewrites the `dashboard:` links to it in YAML and JavaScript model files, as a commit on the development branch you have open in [Dev Mode][ref-dev-mode]. With no development branch open, it changes nothing and asks you to enter Dev Mode. Links in Python model files are left on the old slug. A cleared slug leaves every link for you to remove or re-point in the data model.
 
-The dialog also names the dimensions whose `dashboard:` [links][ref-dimension-links] in the data model use the slug. For a new slug, **Change and update data model** saves it and rewrites those links to it; a cleared slug leaves them for you to remove or re-point in the data model.
-
-When you take over a slug another dashboard holds, the dialog says that the charts drilling through to that slug, and the Navigation items opening it, will then open your dashboard.
+When you take over a slug another dashboard holds, the charts drilling through to it and the Navigation items opening it will then open your dashboard.
 
 [ref-dimension-links]: /docs/data-modeling/dimensions#links
 [ref-custom-granularities]: /docs/data-modeling/dimensions#custom-granularities
 [ref-slug]: /docs/explore-analyze/dashboards#dashboard-slug
 [ref-navigation]: /docs/explore-analyze/dashboards/widgets/navigation
+[ref-dev-mode]: /docs/data-modeling/dev-mode
 [ref-cross-filtering]: /docs/explore-analyze/dashboards/cross-filtering
 [ref-value-menu]: /docs/explore-analyze/charts#clicking-a-value
 [ref-cell-menu]: /docs/explore-analyze/charts/chart-types/table#cell-menu
