@@ -33,7 +33,7 @@ The **Style** field, at the top of the settings sidebar, offers five looks:
 
 | Style | Draws the items as |
 | --- | --- |
-| Tabs | One tab strip for each run of consecutive items that point at the same tabs container ([Which item is current](#which-item-is-current)), each with its current item underlined |
+| Tabs | One tab strip for each run of consecutive items that point at the same tabs container ([Which item is current](#which-item-is-current)), each with its current item shaded |
 | Buttons | A row of buttons |
 | Horizontal list | A row of links |
 | Vertical list | A column of links |
@@ -133,7 +133,7 @@ In the dashboard builder, a **Tab** item shows its tab, and a **This dashboard**
 
 ### Which item is current
 
-A **Tab** item is current when its container shows its tab and every tab that holds that container is shown too. **URL** and **Dashboard** items are never current. A Navigation driving two containers has a current item for each. In the **Tabs** style, its items sit side by side in one row, split into strips: each run of consecutive items pointing at one container's tabs is a strip of its own, which underlines its current item if it holds one. A **URL** or **Dashboard** item joins the strip before it, or the first strip when it comes first. A **Dropdown** shows the first current item, or *Go to…* when there is none.
+A **Tab** item is current when its container shows its tab and every tab that holds that container is shown too. **URL** and **Dashboard** items are never current. A Navigation driving two containers has a current item for each. In the **Tabs** style, its items sit side by side in one row, split into strips: each run of consecutive items pointing at one container's tabs is a strip of its own, which shades its current item if it holds one. A **URL** or **Dashboard** item joins the strip before it, or the first strip when it comes first. A **Dropdown** shows the first current item, or *Go to…* when there is none.
 
 Opening the dashboard with a `tab_` parameter in its URL marks that tab's item current.
 
