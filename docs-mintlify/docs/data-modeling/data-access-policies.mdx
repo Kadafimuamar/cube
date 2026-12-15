@@ -209,7 +209,7 @@ and in joins reached through one:
   the query reads no member of their cube directly. A view makes a join when
   the join is on the `join_path` that leads to a view member the query reads,
   when that member's own SQL references a member of a directly joined cube, or
-  when the query reads both joined cubes only through views.
+  when the query reads members of both joined cubes through views.
   E.g., with a view that includes `orders.number` and, through
   `join_path: orders.customers.regions`, `regions.city`, a query of both view
   members joins through `customers` without a grant on its join keys.
