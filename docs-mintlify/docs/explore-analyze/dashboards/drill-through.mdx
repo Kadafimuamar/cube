@@ -142,7 +142,7 @@ The dashboard builder warns you before you change or clear a slug that drill-thr
   />
 </Frame>
 
-For a new slug, the dialog also offers **Change and update data model**, which saves the slug and rewrites the `dashboard:` links to it in YAML and JavaScript model files, as a commit on the development branch you have open in [Dev Mode][ref-dev-mode]. With no development branch open, it changes nothing and asks you to enter Dev Mode. Links in Python model files are left on the old slug. A cleared slug leaves every link for you to remove or re-point in the data model.
+For a new slug, the dialog also offers **Change and update data model**, which saves the slug and rewrites the `dashboard:` links to it in `.yml`, `.yaml` and `.js` model files, as a commit on the development branch you have open in [Dev Mode][ref-dev-mode]. With no development branch open, it changes nothing and asks you to enter Dev Mode. Links in Jinja-templated files (`.yml.jinja`) are left on the old slug. A cleared slug leaves every link for you to remove or re-point in the data model.
 
 When you take over a slug another dashboard holds, the charts drilling through to it and the Navigation items opening it will then open your dashboard.
 
